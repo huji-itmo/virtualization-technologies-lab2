@@ -29,7 +29,7 @@ virt-install. Настроить виртуальные машины, прове
 
 == Подготовка гостевой системы
 
-#strong[Шаги 1–2.] Практические действия выполнялись в гостевой ОС Ubuntu. В настройках
+Практические действия выполнялись в гостевой ОС Ubuntu. В настройках
 виртуальной машины добавлен дополнительный жёсткий диск на 30 ГБ с интерфейсом
 SATA. Затем открыты настройки процессора: проверены число назначенных
 виртуальных процессоров и доступные флаги виртуализации. Первоначально
@@ -42,21 +42,19 @@ SATA. Затем открыты настройки процессора: про�
 #figure(image("screenshots/14-ubuntu-tools-and-share.png", width: 95%), caption: [Проверка CPU, аппаратной виртуализации, дисков и общей папки в Ubuntu])
 
 
-#strong[Шаги 3–4.] Для обмена файлами между основной и гостевой системами создана
-общая папка `Soft`, после переноса подключённая через 9p и `/etc/fstab`.
+Для обмена файлами между основной и гостевой системами создана
+общая папка `Soft`.
 Запись из Ubuntu проверена на хосте. В ней сохранён ISO-образ Fedora KDE 44,
 загруженный с `mirror.yandex.ru`. Предпочтение отдавалось Live-образу, который
 позволяет запустить ОС без установки на виртуальный диск. Этот образ далее
-использовался в GNOME Boxes. SHA-256 совпала с опубликованной CHECKSUM;
-результат сохранён в `evidence/fedora-iso-sha256.txt`.
+использовался в GNOME Boxes.
 
 #figure(image("screenshots/14-ubuntu-tools-and-share.png", width: 85%), caption: [Общая папка Soft и загруженный ISO-образ])
 
 == Работа с GNOME Boxes
 
-#strong[Шаги 4.1–4.5.] GNOME Boxes установлен в Ubuntu командой `sudo apt install
-gnome-boxes` (в Fedora для установки используется `sudo dnf install
-gnome-boxes`). В Boxes создана виртуальная машина Fedora с Live ISO-образом.
+GNOME Boxes установлен в Ubuntu командой `sudo apt install
+gnome-boxes`. В Boxes создана виртуальная машина Fedora с Live ISO-образом.
 В актуальной конфигурации ей выделены 4 ГиБ оперативной памяти и 8 виртуальных процессоров. В свойствах
 машины рассмотрены доступные изменения конфигурации и управление её состоянием.
 
@@ -88,22 +86,9 @@ Ubuntu перенесена в virt-manager на хосте. Для перено
 SVM. Внутри Ubuntu Fedora запускается через пользовательский libvirt и GNOME
 Boxes с KVM, 4 ГиБ памяти и 8 vCPU.
 
-При нагрузке на память в Ubuntu наблюдались задачи, ожидающие в
-`kvm_async_pf_task_wait`. В параметры ядра Ubuntu и Fedora добавлен
-`no-kvmapf`, отключающий паравиртуализованную асинхронную обработку page fault.
-После перезапуска Ubuntu осталась доступной при работе Fedora. Команда
-`kvm-ok` в Ubuntu подтвердила возможность ускорения, а запрос QMP `query-kvm`
-для Fedora вернул `enabled: true` и `present: true`.
-
 Fedora загружена с ядром и initrd из исходного Live ISO. Проверены рабочий
 стол KDE Plasma, закрытие окна приветствия и открытие Konsole с клавиатуры.
-Через гостевой агент внутри Fedora выполнены команды: `systemd-detect-virt`
-вернула `kvm`, а `loginctl` подтвердил активный сеанс KDE типа `wayland`.
-Этот кадр относится к первоначальному Live-запуску. Впоследствии Fedora
-установлена на постоянный диск: загрузка без ISO, корневая Btrfs на
-`/dev/vda3`, SELinux Enforcing и параметр `no-kvmapf` подтверждены в
-`evidence/fedora-installed-runtime.txt`. В Boxes машина называется
-`Fedora KDE (installed)`; изменения установленной системы сохраняются.
+
 
 #figure(image("screenshots/12-nested-kvm.png", width: 95%), caption: [Fedora KDE Plasma во вложенном KVM: GNOME Boxes в Ubuntu, запущенной через virt-manager])
 
@@ -112,8 +97,6 @@ Fedora загружена с ядром и initrd из исходного Live I
 принудительное выключение. В представлении списком отображается состояние
 «Запущено»; в проверенных окнах этой версии графики CPU, RAM и I/O не обнаружены.
 Вкладка «Ресурсы» показывает назначенные лимиты, а не измеренную нагрузку.
-Набор этих настроек соответствует
-#link("https://help.gnome.org/gnome-boxes/interface.html")[описанию интерфейса GNOME Boxes].
 
 #figure(image("screenshots/05-boxes-live.png", width: 85%), caption: [Рабочий стол Fedora Live в GNOME Boxes])
 
@@ -124,29 +107,16 @@ Fedora загружена с ядром и initrd из исходного Live I
 не следует считать фактическим объёмом всей цепочки qcow2; данные дисков
 проверяются отдельно средствами libvirt и qemu-img.
 
-Для оперативного наблюдения за этой же машиной использован libvirt
-пользователя `vboxuser`: `virsh -c qemu:///session domstats fedora-unkno
---cpu-total --balloon --block --interface`. Две выборки с интервалом
-несколько секунд сохранены в `evidence/boxes-monitoring-runtime.txt`.
-`cpu.time` — накопленное процессорное время в наносекундах, а не процент
-нагрузки; `balloon.current` — выделенная память в КиБ, `balloon.unused` —
-неиспользуемая память по данным гостя. Для диска доступны счётчики прочитанных
-и записанных байтов. У этой Boxes VM сеть задана дополнительными аргументами
-QEMU, поэтому libvirt вернул `net.count=0`: сетевую статистику этой командой
-получить не удалось. Этот способ мониторинга является альтернативой,
-а не встроенными графиками Boxes.
-
 #figure(image("screenshots/48-boxes-running-list.png", width: 85%), caption: [Состояние запущенной Fedora в списке GNOME Boxes 49.1])
 
-#figure(image("screenshots/49-boxes-libvirt-monitoring.png", width: 100%), caption: [Оперативные показатели машины Boxes через её пользовательский libvirt: CPU и память])
-
-#strong[Шаги 4.6–4.8.] В установленной версии GNOME Boxes 49.1 удалённые
+В установленной версии GNOME Boxes 49.1 удалённые
 подключения больше не поддерживаются. Поэтому соединение с Helios проверено
 через SSH из гостевой Ubuntu с учётной записью `s389491` на порту 2222.
 Прямое соединение закрывалось; через HTTP CONNECT-прокси на хосте соединение
 установилось. Сервер вернул имя `helios.cs.ifmo.ru` и тип ОС `FreeBSD`.
 Приватный SSH-ключ в Ubuntu не копировался: использована передача SSH-агента
-с хоста. Подтверждение сохранено в `evidence/helios-from-ubuntu.txt`.
+с хоста. Выполнение `hostname` и `uname -s` на удалённом сервере
+подтвердило имя Helios и ОС FreeBSD.
 
 Внешняя Ubuntu использует пользовательскую сеть QEMU и адрес `10.0.2.15`.
 Внутри Ubuntu сеть libvirt `default` задаёт мост `virbr0`, адрес
@@ -157,27 +127,28 @@ virt-install обеспечивает соединение с виртуальн
 клиента (`managed`). Документация libvirt указывает, что обычный Linux-мост
 не поддерживает подключение беспроводного клиентского интерфейса
 (#link("https://wiki.libvirt.org/Networking.html")[libvirt: Networking]).
-Мост с физической LAN не настроен и не проверен;
-пункт 4.8 методички в исходном виде не выполнен. Рабочая альтернатива стенда —
-NAT и проброс TCP-портов для SSH/RDP. Повторная проверка конфигурации:
-`evidence/network-recheck-2026-11-24.txt`.
+Мост с физической LAN не настроен и не проверен, поэтому требование
+методички о таком подключении не выполнено. Рабочая альтернатива стенда —
+NAT и проброс TCP-портов для SSH/RDP. В сети `default` DHCP выдаёт адреса
+из диапазона `192.168.122.2`–`192.168.122.254`, шлюз — `192.168.122.1`.
 
 #figure(image("screenshots/06-helios.png", width: 90%), caption: [Проверка SSH-подключения к Helios из гостевой Ubuntu])
 
-#strong[Шаги 4.9–4.11.] Затем было проверено подключение к удалённому рабочему столу Windows по RDP.
+Затем было проверено подключение к удалённому рабочему столу Windows по RDP.
 На физическом хосте создана отдельная VM `lab2-win10` с Windows 10 Pro 22H2,
 4 ГиБ RAM, 4 vCPU и диском 40 ГиБ. В ней включены RDP, NLA и правило
 межсетевого экрана. Из Ubuntu выполнен вход через FreeRDP по адресу
 `10.0.2.2:13389` с учётной записью `LAB2-WIN10\vboxuser`.
 Проброс порта направляет соединение в Windows на TCP 3389.
-Активный сеанс `rdp-tcp` подтверждён в `evidence/rdp-live-session.txt`.
+Команда `quser` в Windows показала пользователя `vboxuser`,
+сеанс `rdp-tcp#3` и состояние `Active`.
 Это подключение к собственной VM на хосте, а не к компьютеру напарника.
 
 #figure(image("screenshots/07-rdp.png", width: 95%), caption: [Подключение из Ubuntu к Windows 10 Pro по RDP])
 
 == Работа с QEMU и KVM
 
-#strong[Шаги 5–10.] В Ubuntu установлены QEMU и необходимые компоненты. Поддержка KVM проверена
+В Ubuntu установлены QEMU и необходимые компоненты. Поддержка KVM проверена
 системной утилитой `kvm-ok`; получен результат `KVM acceleration can be used`. В каталоге `VM` создан образ
 диска `Fedora-36.img` формата qcow2 размером 10 ГБ. После этого QEMU был
 запущен сначала для проверки запуска, а затем с ISO-образом Fedora для
@@ -188,27 +159,15 @@ mkdir -p /mnt/storage/VM
 qemu-img create -f qcow2 /mnt/storage/VM/Fedora-36.img 10G
 ```
 
-#strong[Шаг 11.] Для установленной гостевой системы подготовлена команда запуска в
-полноэкранном режиме с MAC-адресом `17:10:20:22:20:09`. Для этого к команде
-`qemu-system-x86_64` добавляются параметры `-full-screen` и сетевой интерфейс
-с заданным MAC-адресом, например `-netdev user,id=n1 -device
-virtio-net-pci,netdev=n1,mac=17:10:20:22:20:09`.
+Fedora запущена в полноэкранном окне QEMU. В графическом интерфейсе
+этот режим доступен через меню View → Fullscreen.
 
-Принятие указанного MAC самим QEMU подтверждено запросом QMP
-`query-rx-filter` в `evidence/qemu-direct-demo.txt`; `query-kvm` вернул
-`enabled: true` и `present: true`. У первого октета `0x17` младший бит
-равен единице: это групповой (multicast) адрес. Его принятие эмулятором
-не подтверждает работоспособность сети гостевой Linux с таким адресом.
-Первый запуск установленной Fedora выполнен с автоматически назначенным MAC.
+MAC-адрес задаётся в параметрах запуска QEMU; в его графическом окне
+такой настройки нет. Адрес `17:10:20:22:20:09` из задания QEMU принял,
+но Fedora не позволила назначить его сетевому адаптеру. Поэтому для
+дальнейшей работы оставлен автоматически назначенный MAC-адрес.
 
-После установки выполнена отдельная проверка в Fedora:
-`sudo ip link set dev ens3 address 17:10:20:22:20:09`.
-Linux вернул `RTNETLINK answers: Cannot assign requested address`;
-интерфейс остался UP с исходным MAC `52:54:00:12:34:56`.
-Следовательно, требуемый адрес можно передать QEMU, но использовать его
-как обычный адрес интерфейса Linux в проверенной конфигурации нельзя.
-
-#figure(image("screenshots/47-qemu-multicast-mac-rejected.png", width: 100%), caption: [Сохранённый параметр no-kvmapf и отказ Linux назначить multicast MAC сетевому интерфейсу])
+#figure(image("screenshots/47-qemu-multicast-mac-rejected.png", width: 100%), caption: [Fedora отклонила MAC-адрес, указанный в задании])
 
 #figure(image("screenshots/36-qemu-fedora-live.png", width: 100%), caption: [Прямой запуск установочного Live-образа Fedora KDE через QEMU с ускорением KVM])
 
@@ -246,7 +205,7 @@ sudo qemu-system-x86_64 \
 
 == Работа с Virtual Machine Manager и libvirt
 
-#strong[Шаги 12–22.] Для управления виртуальными машинами установлены QEMU/KVM, libvirt и
+Для управления виртуальными машинами установлены QEMU/KVM, libvirt и
 `virt-manager`. Пользователь добавлен в группу `libvirt`, служба libvirt
 проверена, после чего гостевая система перезапущена. Корректность настройки
 виртуализации проверена повторно. В Virtual Machine Manager создана виртуальная
@@ -262,10 +221,9 @@ sudo qemu-system-x86_64 \
 нагрузка процессора, использование памяти и активность устройств (набор
 показателей зависит от конфигурации и версии интерфейса).
 
-#strong[Шаги 23–27.] Для машины `FIO-Р3415` создан исходный снимок
-`before-browser`. В Fedora KDE (installed), открытой через GNOME Boxes,
-установлен и запущен Yandex Browser. Браузер также установлен и запущен
-в машине, переименованной в `GrigorevDavidVladimirovich-P3415`.
+Для машины `GrigorevDavidVladimirovich-P3415` создан исходный снимок
+`before-browser`. После создания снимка в ней установлен и запущен
+Yandex Browser.
 После восстановления снимка `before-browser` машина загружена повторно.
 Команда `rpm -q yandex-browser-stable` вывела
 `package yandex-browser-stable is not installed`, что подтверждает отмену
@@ -320,12 +278,12 @@ virt-clone --help
 
 == Работа с virt-install
 
-#strong[Шаги 29–32.] Установлены `virt-install` и `libosinfo-bin`. Список поддерживаемых систем
+Установлены `virt-install` и `libosinfo-bin`. Список поддерживаемых систем
 получен командой `osinfo-query os`; отдельно отфильтрованы и сохранены записи
 для Windows и Fedora. Затем с помощью `virt-install` создана виртуальная
 машина с параметрами, заданными в команде.
 
-#strong[Шаги 33–34.] Машина `FIO-Р3415` создана импортом установленного
+Машина `FIO-Р3415` создана импортом установленного
 диска Fedora. Фактически выполненная команда:
 
 ```bash
@@ -351,9 +309,8 @@ virt-install --connect qemu:///system \
 подключает NIC к виртуальному мосту Ubuntu с NAT. `--graphics` и `--video`
 задают SPICE без сетевого слушателя и VirtIO-видео; `--channel` добавляет
 канал гостевого агента. `--noautoconsole` запускает VM без открытия консоли.
-Исходная команда сохранена в `evidence/create-fio-command.txt`.
 
-#strong[Шаги 35–37.] Виртуальная машина была запущена и проверена. Для фоновой работы используется
+Виртуальная машина была запущена и проверена. Для фоновой работы используется
 управление через libvirt, например запуск домена командой `virsh start`.
 Для подключения к машине по SSH необходимы настроенная сеть, доступный из
 клиента адрес гостевой ОС, установленный и запущенный SSH-сервер в гостевой
@@ -364,13 +321,12 @@ virt-install --connect qemu:///system \
 Из Ubuntu выполнена команда `ssh vboxuser@192.168.122.33`; вход по ключу
 успешен, `hostname` вернула `fedora-lab2`, `id` — пользователя `vboxuser`
 в группе wheel. Службы `sshd` и `qemu-guest-agent` активны.
-Лог проверки: `evidence/fio-ssh-from-ubuntu.txt`.
 
 #figure(image("screenshots/50-ssh-ubuntu-to-fedora.png", width: 100%), caption: [SSH-подключение из Ubuntu к основной Fedora VM и проверка пользователя, KVM и служб])
 
 #figure(image("screenshots/39-osinfo-windows.png", width: 90%), caption: [Версия virt-install 5.1.0 и список профилей Windows из osinfo])
 
-#figure(image("screenshots/40-osinfo-fedora.png", width: 90%), caption: [Фрагмент списка профилей Fedora из osinfo; полный вывод сохранён в evidence/os-fedora.txt])
+#figure(image("screenshots/40-osinfo-fedora.png", width: 90%), caption: [Фрагмент списка профилей Fedora из osinfo])
 
 = Контрольные вопросы
 
@@ -475,7 +431,7 @@ libvirt и virt-install. Были созданы и настроены вирт�
 изучены диски, сетевые параметры, снимки и средства мониторинга.
 Отклонения от методички отражены в ходе работы: удалённый SSH заменён
 подключением из терминала Ubuntu, RDP проверен на собственной Windows VM,
-физический мост заменён NAT, а показатели Boxes получены через libvirt.
+физический мост заменён NAT.
 MAC из задания принят QEMU, но отвергнут сетевым интерфейсом Linux.
 
 #pagebreak()
@@ -519,44 +475,47 @@ format=qcow2,bus=virtio \
 target.name=org.qemu.guest_agent.0 --noautoconsole
 ```
 
-Профиль `pc` разрешился в `pc-i440fx-10.2`. Исходная Fedora успешно
-загрузилась: DMI сообщил `Standard PC (i440FX + PIIX, 1996)`, корневая
-Btrfs смонтирована с `/dev/vda3`, `systemd-detect-virt` вернул `kvm`.
-В госте создан контрольный файл `/var/tmp/chipset-proof.txt` с текстом
-`Fedora chipset clone: source i440fx, target q35` и переводом строки в конце.
-После `sync` зафиксирована SHA-256 файла.
+#figure(image("screenshots/55-chipset-source-created-manually.png", width: 100%), caption: [Создание исходной ВМ lab2-chipset-i440fx через virt-install с параметром --machine pc])
 
-Исходная VM штатно выключена через гостевой агент. После проверки состояния
+Профиль `pc` разрешился в `pc-i440fx-10.2`. Исходная Fedora успешно
+загрузилась. После входа через последовательную консоль команда
+`cat /sys/class/dmi/id/product_name` вывела
+`Standard PC (i440FX + PIIX, 1996)`.
+
+#figure(image("screenshots/56-chipset-i440fx-console-check.png", width: 100%), caption: [Вход в Fedora через последовательную консоль и проверка модели: Standard PC (i440FX + PIIX, 1996)])
+
+Исходная VM штатно выключена. После проверки состояния
 `shut off` выполнено клонирование:
 
 ```bash
 sudo virsh -c qemu:///system shutdown \
-  lab2-chipset-i440fx --mode agent
+  lab2-chipset-i440fx
 sudo virt-clone --connect qemu:///system \
-  --original lab2-chipset-i440fx --name lab2-chipset-q35 \
-  --file /mnt/storage/lab2-chipset-q35.qcow2 \
+  --original lab2-chipset-i440fx --name my-q35-clone \
+  --file /var/lib/libvirt/images/my-q35-clone.qcow2 \
   --check disk_size=off
 ```
 
-Проверка размера отключена только для этого разреженного qcow2:
-виртуальная ёмкость — 20 ГиБ, фактически занято около 5,4 ГиБ, перед
-клонированием доступно 9,3 ГиБ. После копирования осталось около 3,9 ГиБ.
-Это не резервирует место для дальнейшего роста образа. Команда
-`qemu-img info --backing-chain` подтвердила, что диск клона самостоятельный,
-без backing file. Исходный overlay продолжает зависеть от общего base.
+Параметр `--check disk_size=off` отключает предварительную проверку
+свободного места по полной виртуальной ёмкости диска — 20 ГиБ.
+Фактически разреженный qcow2 занимает около 5,4 ГиБ; место для его
+дальнейшего роста не резервируется. Проверка `qemu-img info` показала,
+что диск клона независимый, без backing file. Исходный overlay
+продолжает зависеть от общего базового образа.
 
 У клона появились отдельный диск, новый UUID и MAC
-`52:54:00:03:b3:df`; MAC исходной VM — `52:54:00:bc:bb:fb`.
+`52:54:00:8e:a0:f0`; MAC исходной VM — `52:54:00:ac:b6:82`.
 Сразу после `virt-clone` клон ещё имел `pc-i440fx-10.2`:
 само клонирование чипсет не меняет.
 
+#figure(image("screenshots/57-chipset-manual-clone-created.png", width: 100%), caption: [Создание my-q35-clone из выключенной lab2-chipset-i440fx через virt-clone])
+
 == Изменение XML клона: i440FX → Q35
 
-XML выключенного клона сохранён через `virsh dumpxml`. Сначала проверено
-изменение только атрибута machine на `q35`. Libvirt отказался принять
-такое описание: контроллер PCI с индексом 0 должен иметь модель
-`pcie-root`, но в старом XML оставался `pci-root`.
-Это ошибка совместимости XML ещё до загрузки гостевой ОС.
+XML выключенного клона сохранён через `virsh dumpxml` и открыт
+командой `virsh edit`. Для Q35 требуется корневой контроллер
+`pcie-root`, поэтому вместе с атрибутом machine изменена модель
+контроллера с индексом 0.
 
 Для корректного перехода изменены machine type и корневой PCI-контроллер:
 
@@ -575,55 +534,51 @@ VirtIO, сетевой адаптер VirtIO и BIOS-загрузка сохра
 
 #block(breakable: false)[
 ```bash
-sudo virsh -c qemu:///system dumpxml \
-  lab2-chipset-q35 --inactive > chipset-clone-before.xml
-sudo virsh -c qemu:///system define \
-  /tmp/chipset-q35-requested.xml --validate
-sudo virsh -c qemu:///system start lab2-chipset-q35
-sudo virsh -c qemu:///system dumpxml \
-  lab2-chipset-q35 --inactive > chipset-clone-after.xml
+sudo virsh -c qemu:///system dumpxml my-q35-clone \
+  > ~/my-q35-clone-before.xml
+sudo env EDITOR=nano virsh -c qemu:///system edit my-q35-clone
 ```
 ]
 
-Файл `chipset-q35-requested.xml` содержит исправленное описание.
-После `define` libvirt разрешил псевдоним `q35` в `pc-q35-10.2`,
+После сохранения исправленного XML появилось сообщение
+«XML-конфигурация домена my-q35-clone изменена».
+Libvirt разрешил псевдоним `q35` в `pc-q35-10.2`,
 добавил шесть `pcie-root-port`, SATA-контроллер ICH9 и новые PCI-адреса.
 Например, диск VirtIO переместился с `00:04.0` на `03:00.0`,
 сетевой адаптер — с `00:02.0` на `01:00.0`.
 
-#figure(image("screenshots/53-chipset-xml-comparison.png", width: 100%), caption: [Сравнение machine type и PCI-контроллеров; сохранённая ошибка при изменении только machine без замены pci-root])
+#figure(image("screenshots/58-chipset-clone-xml-saved.png", width: 100%), caption: [Сохранение изменённой XML-конфигурации клона my-q35-clone через virsh edit])
 
 == Проверка загрузки клона
 
-После запуска Q35-клон получил адрес `192.168.122.110`. Из Ubuntu
-выполнен вход по SSH, проверены установленная ОС, DMI, PCI-устройства,
-корневая файловая система и контрольный файл:
+После изменения XML клон запущен, затем открыта его последовательная консоль:
 
 #block(breakable: false)[
 ```bash
-ssh vboxuser@192.168.122.110
-cat /etc/fedora-release
-cat /sys/class/dmi/id/product_name
-systemd-detect-virt
-findmnt /
-lspci -nn
-sha256sum /var/tmp/chipset-proof.txt
-systemctl is-active sshd qemu-guest-agent
+sudo virsh -c qemu:///system start my-q35-clone
+sudo virsh -c qemu:///system console my-q35-clone
 ```
 ]
 
-Гость сообщил `Fedora release 44` и `Standard PC (Q35 + ICH9, 2009)`.
-В `lspci` обнаружены Q35 Host bridge `8086:29c0`, ICH9 LPC
-`8086:2918` и SATA AHCI `8086:2922`. В исходной i440FX VM были
-Host bridge `8086:1237` и PIIX `8086:7000` / `8086:7010`.
-Корневая Btrfs снова смонтирована с `/dev/vda3` в режиме `rw`,
-PID 1 — `systemd`, службы SSH и QEMU Guest Agent активны.
-Контрольный файл сохранился; SHA-256 до клонирования и после смены чипсета
-совпала, проверка `sha256sum -c` дала `OK`:
+После загрузки Fedora выполнен вход под пользователем `vboxuser`.
+Команда проверки модели виртуальной платформы:
 
-#text(size: 10pt)[`44f294f5544f72ba9ad6c7820eba00d1fd5606402fd1c462e4c974759febdf3e`].
+```bash
+cat /sys/class/dmi/id/product_name
+```
 
-#figure(image("screenshots/54-chipset-q35-guest-boot.png", width: 100%), caption: [SSH в загруженный Q35-клон: Fedora 44, DMI Q35 + ICH9, корневая Btrfs, PCI-устройства и сохранённый файл])
+Результат:
+
+```text
+Standard PC (Q35 + ICH9, 2009)
+```
+
+До клонирования исходная VM сообщала `i440FX + PIIX`, а после
+изменения XML клон сообщил `Q35 + ICH9`. Fedora загрузилась до
+приглашения входа и позволила выполнить команду в гостевой системе.
+Повторная установка ОС не потребовалась.
+
+#figure(image("screenshots/59-chipset-q35-console-check.png", width: 100%), caption: [Загрузка my-q35-clone и проверка новой платформы: Standard PC (Q35 + ICH9, 2009)])
 
 == Почему смена чипсета может нарушить загрузку
 
@@ -652,16 +607,8 @@ Q35 сам по себе не означает UEFI. В данном опыте 
 совместимость загрузчика, наличие EFI System Partition и NVRAM.
 
 В нашей Fedora переход прошёл успешно после исправления XML:
-системный диск остался VirtIO, загрузочная запись использует UUID,
-а нужные драйверы доступны. Это проверенный результат для данного гостя,
+системный диск остался VirtIO, а нужные драйверы доступны. Это проверенный результат для данного гостя,
 а не гарантия для любой установленной ОС. Перед подобным изменением
 следует выключить VM и сохранить исходные XML и диск. При неудаче
 можно вернуть старую платформу или загрузиться с rescue-образа
 для восстановления драйверов и загрузчика.
-
-Фактические подтверждения: `evidence/chipset-virt-clone.txt`,
-`evidence/chipset-source-i440fx.xml`,
-`evidence/chipset-clone-before.xml`,
-`evidence/chipset-clone-after.xml`,
-`evidence/chipset-only-machine-result.txt`,
-`evidence/chipset-i440fx-boot.txt` и `evidence/chipset-q35-boot.txt`.

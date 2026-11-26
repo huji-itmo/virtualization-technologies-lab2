@@ -1,0 +1,19 @@
+Fedora release 44 (Forty Four)
+Standard PC (Q35 + ICH9, 2009)
+TARGET SOURCE           FSTYPE OPTIONS
+/      /dev/vda3[/root] btrfs  rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/root
+00:00.0 Class [0600]: Device [8086:29c0]
+00:01.0 Class [0604]: Device [1b36:000c]
+00:01.1 Class [0604]: Device [1b36:000c]
+00:01.2 Class [0604]: Device [1b36:000c]
+00:01.3 Class [0604]: Device [1b36:000c]
+00:01.4 Class [0604]: Device [1b36:000c]
+00:01.5 Class [0604]: Device [1b36:000c]
+00:1f.0 Class [0601]: Device [8086:2918] (rev 02)
+00:1f.2 Class [0106]: Device [8086:2922] (rev 02)
+00:1f.3 Class [0c05]: Device [8086:2930] (rev 02)
+01:00.0 Class [0200]: Device [1af4:1041] (rev 01)
+02:00.0 Class [0780]: Device [1af4:1043] (rev 01)
+03:00.0 Class [0100]: Device [1af4:1042] (rev 01)
+04:00.0 Class [00ff]: Device [1af4:1045] (rev 01)
+05:00.0 Class [00ff]: Device [1af4:1044] (rev 01)
