@@ -1,0 +1,5 @@
+Formatting '/mnt/storage/lab2-chipset-i440fx.qcow2', fmt=qcow2 cluster_size=65536 extended_l2=off compression_type=zlib size=21474836480 backing_file=/mnt/storage/fedora-base.qcow2 backing_fmt=qcow2 lazy_refcounts=off refcount_bits=16
+
+Запуск установки...
+Создание домена...                                          |         00:00     
+Домен создан.

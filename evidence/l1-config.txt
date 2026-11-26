@@ -1,0 +1,6 @@
+name="WS_Grigorev_David_Vladimirovich_ubuntu"
+memory=4096
+cpus=6
+nested-hw-virt="on"
+paravirtprovider="minimal"
+VMState="running"

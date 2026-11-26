@@ -1,0 +1,9 @@
+Linux localhost-live 6.19.10-300.fc44.x86_64 #1 SMP PREEMPT_DYNAMIC Wed Mar 25 18:23:49 UTC 2026 x86_64 GNU/Linux
+kvm
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       1.7Gi       192Mi        88Mi       2.2Gi       2.1Gi
+Swap:          3.8Gi       108Mi       3.7Gi
+8
+Desktop=KDE
+Type=wayland
+State=active

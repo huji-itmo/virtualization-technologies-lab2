@@ -1,0 +1,7 @@
+ USERNAME              SESSIONNAME        ID  STATE   IDLE TIME  LOGON TIME
+ vboxuser              rdp-tcp#3           1  Active          .  12.11.2026 13:25
+{
+    "LocalAddress":  "10.0.2.15",
+    "RemoteAddress":  "10.0.2.2",
+    "State":  5
+}

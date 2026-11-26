@@ -1,0 +1,3 @@
+Desktop=KDE
+Type=wayland
+State=active

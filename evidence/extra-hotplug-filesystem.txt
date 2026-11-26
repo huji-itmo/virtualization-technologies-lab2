@@ -1,0 +1,20 @@
+5de6908f-c3a6-4af5-bcef-3f64e362eeea
+NAME  SIZE TYPE FSTYPE MOUNTPOINTS SERIAL
+vdc   512M disk                    LAB2HOTPLUG
+Discarding device blocks:      0/131072             done                            
+Creating filesystem with 131072 4k blocks and 32768 inodes
+Filesystem UUID: ee3ebf03-a560-4945-bece-3dc05a9c3427
+Superblock backups stored on blocks: 
+	32768, 98304
+
+Allocating group tables: 0/4   done                            
+Writing inode tables: 0/4   done                            
+Creating journal (4096 blocks): done
+Writing superblocks and filesystem accounting information: 0/4   done
+
+TARGET            SOURCE   FSTYPE OPTIONS
+/mnt/lab2-hotplug /dev/vdc ext4   rw,relatime,seclabel
+lab2 hotplug: attached live and persisted across reboot
+519f20478d4356f955ee1eb2e1427cd972de00186ff4be14c961d29783bcf1a7  /mnt/lab2-hotplug/proof.txt
+NAME  SIZE FSTYPE LABEL        UUID                                 MOUNTPOINTS       SERIAL
+vdc   512M ext4   LAB2_HOTPLUG ee3ebf03-a560-4945-bece-3dc05a9c3427 /mnt/lab2-hotplug LAB2HOTPLUG

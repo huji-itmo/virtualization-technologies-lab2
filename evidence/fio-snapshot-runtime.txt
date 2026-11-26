@@ -1,0 +1,54 @@
+ Имя              Время создания              Состояние
+---------------------------------------------------------
+ before-browser   2026-11-12 12:51:32 +0000   shutoff
+
+Domain: 'FIO-Р3415'
+  state.state=1
+  state.reason=1
+  cpu.time=31036372000
+  cpu.user=24220876000
+  cpu.system=6815549000
+  cpu.cache.monitor.count=0
+  cpu.haltpoll.success.time=108387619
+  cpu.haltpoll.fail.time=146731237
+  block.count=2
+  block.0.name=vda
+  block.0.path=/mnt/storage/fio-r3415.qcow2
+  block.0.backingIndex=2
+  block.0.rd.reqs=5021
+  block.0.rd.bytes=116996096
+  block.0.rd.times=1093533962
+  block.0.wr.reqs=55
+  block.0.wr.bytes=861184
+  block.0.wr.times=3982059498
+  block.0.fl.reqs=3
+  block.0.fl.times=12776984
+  block.0.allocation=61931520
+  block.0.capacity=21474836480
+  block.0.physical=61755392
+  block.0.limits.request_alignment=1
+  block.0.limits.iov_max=1024
+  block.0.limits.memory_alignment_minimal=1
+  block.0.limits.memory_alignment_optimal=4096
+  block.1.name=vdb
+  block.1.path=/mnt/storage/fio-extra-10MiB.qcow2
+  block.1.backingIndex=1
+  block.1.rd.reqs=36
+  block.1.rd.bytes=352256
+  block.1.rd.times=1374407
+  block.1.wr.reqs=0
+  block.1.wr.bytes=0
+  block.1.wr.times=0
+  block.1.fl.reqs=0
+  block.1.fl.times=0
+  block.1.allocation=0
+  block.1.capacity=10485760
+  block.1.physical=212992
+  block.1.limits.request_alignment=1
+  block.1.limits.iov_max=1024
+  block.1.limits.memory_alignment_minimal=1
+  block.1.limits.memory_alignment_optimal=4096
+
+ Срок действия   MAC-адрес   Протокол   IP-адрес   Имя узла   Идентификатор или DUID клиента
+----------------------------------------------------------------------------------------------
+

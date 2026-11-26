@@ -1,0 +1,1 @@
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-6.19.10-300.fc44.x86_64 root=UUID=619b9797-971c-4706-86e6-d98509c0fe7f ro rootflags=subvol=root console=tty0 console=ttyS0,115200n8 no-kvmapf

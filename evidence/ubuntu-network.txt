@@ -1,0 +1,21 @@
+Обрабатываются триггеры для man-db (2.13.1-1build1) …
+Обрабатываются триггеры для libglib2.0-0t64:amd64 (2.88.0-1ubuntu0.1) …
+Обрабатываются триггеры для shared-mime-info (2.4-5build3) …
+Обрабатываются триггеры для desktop-file-utils (0.28-1build1) …
+<network>
+  <name>default</name>
+  <uuid>1f38be4e-d85d-4c81-9692-c4f26d8824cb</uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <mac address='52:54:00:cf:6b:fd'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+    </dhcp>
+  </ip>
+</network>
+

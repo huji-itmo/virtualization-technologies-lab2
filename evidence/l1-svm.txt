@@ -1,0 +1,2 @@
+00:00:00.929320   NestedHWVirt       <integer> = 0x0000000000000001 (1)
+00:00:01.061127   SVM - AMD Secure Virtual Machine extensions             = 1 (1)

@@ -1,0 +1,64 @@
+ fedora-coreos-next   | Fedora CoreOS                                      | Next     | http://fedoraproject.org/coreos/next    
+ fedora-coreos-stable | Fedora CoreOS                                      | Stable   | http://fedoraproject.org/coreos/stable  
+ fedora-coreos-testing | Fedora CoreOS                                      | Testing  | http://fedoraproject.org/coreos/testing 
+ fedora-eln           | Fedora ELN                                         | ELN      | http://fedoraproject.org/fedora/eln     
+ fedora-rawhide       | Fedora Rawhide                                     | Rawhide  | http://fedoraproject.org/fedora/rawhide 
+ fedora-unknown       | Fedora                                             | unknown  | http://fedoraproject.org/fedora/unknown 
+ fedora1              | Fedora Core 1                                      | 1        | http://fedoraproject.org/fedora/1       
+ fedora10             | Fedora 10                                          | 10       | http://fedoraproject.org/fedora/10      
+ fedora11             | Fedora 11                                          | 11       | http://fedoraproject.org/fedora/11      
+ fedora12             | Fedora 12                                          | 12       | http://fedoraproject.org/fedora/12      
+ fedora13             | Fedora 13                                          | 13       | http://fedoraproject.org/fedora/13      
+ fedora14             | Fedora 14                                          | 14       | http://fedoraproject.org/fedora/14      
+ fedora15             | Fedora 15                                          | 15       | http://fedoraproject.org/fedora/15      
+ fedora16             | Fedora 16                                          | 16       | http://fedoraproject.org/fedora/16      
+ fedora17             | Fedora 17                                          | 17       | http://fedoraproject.org/fedora/17      
+ fedora18             | Fedora 18                                          | 18       | http://fedoraproject.org/fedora/18      
+ fedora19             | Fedora 19                                          | 19       | http://fedoraproject.org/fedora/19      
+ fedora2              | Fedora Core 2                                      | 2        | http://fedoraproject.org/fedora/2       
+ fedora20             | Fedora 20                                          | 20       | http://fedoraproject.org/fedora/20      
+ fedora21             | Fedora 21                                          | 21       | http://fedoraproject.org/fedora/21      
+ fedora22             | Fedora 22                                          | 22       | http://fedoraproject.org/fedora/22      
+ fedora23             | Fedora 23                                          | 23       | http://fedoraproject.org/fedora/23      
+ fedora24             | Fedora 24                                          | 24       | http://fedoraproject.org/fedora/24      
+ fedora25             | Fedora 25                                          | 25       | http://fedoraproject.org/fedora/25      
+ fedora26             | Fedora 26                                          | 26       | http://fedoraproject.org/fedora/26      
+ fedora27             | Fedora 27                                          | 27       | http://fedoraproject.org/fedora/27      
+ fedora28             | Fedora 28                                          | 28       | http://fedoraproject.org/fedora/28      
+ fedora29             | Fedora 29                                          | 29       | http://fedoraproject.org/fedora/29      
+ fedora3              | Fedora Core 3                                      | 3        | http://fedoraproject.org/fedora/3       
+ fedora30             | Fedora 30                                          | 30       | http://fedoraproject.org/fedora/30      
+ fedora31             | Fedora 31                                          | 31       | http://fedoraproject.org/fedora/31      
+ fedora32             | Fedora 32                                          | 32       | http://fedoraproject.org/fedora/32      
+ fedora33             | Fedora 33                                          | 33       | http://fedoraproject.org/fedora/33      
+ fedora34             | Fedora 34                                          | 34       | http://fedoraproject.org/fedora/34      
+ fedora35             | Fedora 35                                          | 35       | http://fedoraproject.org/fedora/35      
+ fedora36             | Fedora Linux 36                                    | 36       | http://fedoraproject.org/fedora/36      
+ fedora37             | Fedora Linux 37                                    | 37       | http://fedoraproject.org/fedora/37      
+ fedora38             | Fedora Linux 38                                    | 38       | http://fedoraproject.org/fedora/38      
+ fedora39             | Fedora Linux 39                                    | 39       | http://fedoraproject.org/fedora/39      
+ fedora4              | Fedora Core 4                                      | 4        | http://fedoraproject.org/fedora/4       
+ fedora40             | Fedora Linux 40                                    | 40       | http://fedoraproject.org/fedora/40      
+ fedora41             | Fedora Linux 41                                    | 41       | http://fedoraproject.org/fedora/41      
+ fedora42             | Fedora Linux 42                                    | 42       | http://fedoraproject.org/fedora/42      
+ fedora5              | Fedora Core 5                                      | 5        | http://fedoraproject.org/fedora/5       
+ fedora6              | Fedora Core 6                                      | 6        | http://fedoraproject.org/fedora/6       
+ fedora7              | Fedora 7                                           | 7        | http://fedoraproject.org/fedora/7       
+ fedora8              | Fedora 8                                           | 8        | http://fedoraproject.org/fedora/8       
+ fedora9              | Fedora 9                                           | 9        | http://fedoraproject.org/fedora/9       
+ silverblue-rawhide   | Fedora Silverblue Rawhide                          | Rawhide  | http://fedoraproject.org/silverblue/rawhide
+ silverblue-unknown   | Fedora Silverblue                                  | unknown  | http://fedoraproject.org/silverblue/unknown
+ silverblue28         | Fedora Silverblue 28                               | 28       | http://fedoraproject.org/silverblue/28  
+ silverblue29         | Fedora Silverblue 29                               | 29       | http://fedoraproject.org/silverblue/29  
+ silverblue30         | Fedora Silverblue 30                               | 30       | http://fedoraproject.org/silverblue/30  
+ silverblue31         | Fedora Silverblue 31                               | 31       | http://fedoraproject.org/silverblue/31  
+ silverblue32         | Fedora Silverblue 32                               | 32       | http://fedoraproject.org/silverblue/32  
+ silverblue33         | Fedora Silverblue 33                               | 33       | http://fedoraproject.org/silverblue/33  
+ silverblue34         | Fedora Silverblue 34                               | 34       | http://fedoraproject.org/silverblue/34  
+ silverblue35         | Fedora Silverblue 35                               | 35       | http://fedoraproject.org/silverblue/35  
+ silverblue36         | Fedora Silverblue 36                               | 36       | http://fedoraproject.org/silverblue/36  
+ silverblue37         | Fedora Silverblue 37                               | 37       | http://fedoraproject.org/silverblue/37  
+ silverblue38         | Fedora Silverblue 38                               | 38       | http://fedoraproject.org/silverblue/38  
+ silverblue39         | Fedora Silverblue 39                               | 39       | http://fedoraproject.org/silverblue/39  
+ silverblue40         | Fedora Silverblue 40                               | 40       | http://fedoraproject.org/silverblue/40  
+ silverblue41         | Fedora Silverblue 41                               | 41       | http://fedoraproject.org/silverblue/41  

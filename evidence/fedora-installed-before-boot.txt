@@ -1,0 +1,4 @@
+INFO:anaconda.modules.boss.installation:All tasks in the installation queue are done. Installation successfully finished.
+/mnt/sysroot/boot/loader/entries/e34888aa74d84215bc564167471f8302-0-rescue.conf:options root=UUID=619b9797-971c-4706-86e6-d98509c0fe7f ro rootflags=subvol=root console=tty0 console=ttyS0,115200n8 no-kvmapf
+/mnt/sysroot/boot/loader/entries/e34888aa74d84215bc564167471f8302-6.19.10-300.fc44.x86_64.conf:options root=UUID=619b9797-971c-4706-86e6-d98509c0fe7f ro rootflags=subvol=root console=tty0 console=ttyS0,115200n8 no-kvmapf
+uid=1000(vboxuser) gid=1000(vboxuser) groups=1000(vboxuser),10(wheel)

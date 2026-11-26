@@ -1,0 +1,7 @@
+TARGET              SOURCE FSTYPE OPTIONS
+/home/vboxuser/Soft Soft   9p     rw,relatime,access=client,msize=512000,trans=virtio
+shared-folder-ok
+active
+uid=1000(vboxuser) gid=1000(vboxuser) groups=1000(vboxuser),4(adm),24(cdrom),27(sudo),30(dip),46(plugdev),100(users),991(kvm),990(render),111(lpadmin),114(lxd),971(libvirt)
+/usr/bin/virt-manager
+/usr/bin/virt-install

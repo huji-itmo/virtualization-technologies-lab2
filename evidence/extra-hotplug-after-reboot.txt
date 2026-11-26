@@ -1,0 +1,9 @@
+51e760af-4cc1-4413-be10-e4544caaad5f
+ 00:32:08 up 0 min,  1 user,  load average: 0.97, 0.23, 0.07
+NAME  SIZE FSTYPE LABEL        UUID                                 MOUNTPOINTS SERIAL
+vdc   512M ext4   LAB2_HOTPLUG ee3ebf03-a560-4945-bece-3dc05a9c3427             LAB2HOTPLUG
+TARGET            SOURCE   FSTYPE OPTIONS
+/mnt/lab2-hotplug /dev/vdc ext4   rw,relatime,seclabel
+lab2 hotplug: attached live and persisted across reboot
+519f20478d4356f955ee1eb2e1427cd972de00186ff4be14c961d29783bcf1a7  /mnt/lab2-hotplug/proof.txt
+/mnt/lab2-hotplug/proof.txt: OK

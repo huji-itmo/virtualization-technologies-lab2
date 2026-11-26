@@ -1,0 +1,44 @@
+# Python environments and caches
+__pycache__/
+*.py[cod]
+.venv/
+venv/
+
+# Virtual machine disks, installation media, and saved memory
+*.qcow
+*.qcow2
+*.img
+*.raw
+*.vdi
+*.vmdk
+*.vhd
+*.vhdx
+*.iso
+*.sav
+*.vmem
+
+# Local credentials and unattended installation secrets
+.env
+.env.*
+!.env.example
+!.env.template
+*.key
+*.p12
+*.pfx
+id_rsa
+id_ed25519
+Autounattend.xml
+autounattend.xml
+Unattend.xml
+unattend.xml
+
+# Temporary files and editor backups
+/tmp/
+/temp/
+*.tmp
+*.swp
+*.swo
+*~
+.DS_Store
+
+# Report PDFs, screenshots, and evidence are intentionally versioned.

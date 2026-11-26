@@ -1,0 +1,24 @@
+Fedora release 44 (Forty Four)
+Standard PC (i440FX + PIIX, 1996)
+kvm
+TARGET SOURCE           FSTYPE OPTIONS
+/      /dev/vda3[/root] btrfs  rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/root
+NAME    SIZE TYPE FSTYPE MOUNTPOINTS
+zram0   1.9G disk swap   [SWAP]
+vda      20G disk        
+├─vda1    1M part        
+├─vda2    2G part ext4   /boot
+└─vda3   18G part btrfs  /home
+                         /
+00:00.0 Class [0600]: Device [8086:1237] (rev 02)
+00:01.0 Class [0601]: Device [8086:7000]
+00:01.1 Class [0101]: Device [8086:7010]
+00:01.3 Class [0680]: Device [8086:7113] (rev 03)
+00:02.0 Class [0200]: Device [1af4:1000]
+00:03.0 Class [0780]: Device [1af4:1003]
+00:04.0 Class [0100]: Device [1af4:1001]
+00:05.0 Class [00ff]: Device [1af4:1002]
+00:06.0 Class [00ff]: Device [1af4:1005]
+Fedora chipset clone: source i440fx, target q35
+44f294f5544f72ba9ad6c7820eba00d1fd5606402fd1c462e4c974759febdf3e  /var/tmp/chipset-proof.txt
+e8168e8d-0ef9-4c19-ba69-c7f770d25a06

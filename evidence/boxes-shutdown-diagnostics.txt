@@ -1,0 +1,11 @@
+2026-11-24T20:22:33+00:00
+выключен
+
+char device redirected to /dev/pts/0 (label charserial0)
+2026-11-24T20:16:16.656828Z qemu-system-x86_64: warning: spice: no gl-draw-done within one second
+2026-11-24T20:16:16.656898Z qemu-system-x86_64: warning: console: no gl-unblock within one second
+2026-11-24T20:16:37.075453Z qemu-system-x86_64: warning: console: no gl-unblock within one second
+2026-11-24T20:16:37.075523Z qemu-system-x86_64: warning: spice: no gl-draw-done within one second
+2026-11-24 20:20:35.627+0000: Domain id=1 is tainted: custom-monitor
+2026-11-24T20:21:20.015018Z qemu-system-x86_64: terminating on signal 15 from pid 8482 (/usr/sbin/libvirtd)
+2026-11-24 20:21:20.221+0000: shutting down, reason=shutdown

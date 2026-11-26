@@ -1,0 +1,14 @@
+ ID   Имя                                      Состояние
+----------------------------------------------------------
+ 3    GrigorevDavidVladimirovich-P3415-clone   работает
+ -    GrigorevDavidVladimirovich-P3415         выключен
+
+ Назначение   Источник
+-------------------------------------------------------
+ vda          /mnt/storage/grigorev-clone.qcow2
+ vdb          /mnt/storage/grigorev-clone-extra.qcow2
+
+ Интерфейс   Тип      Источник   Модель   MAC
+-------------------------------------------------------------
+ vnet2       bridge   virbr0     virtio   52:54:00:3d:36:55
+

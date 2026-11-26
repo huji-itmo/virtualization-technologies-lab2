@@ -1,0 +1,5 @@
+Домен 'GrigorevDavidVladimirovich-P3415' выключается
+
+Domain stopped; starting from persistent configuration
+Домен 'GrigorevDavidVladimirovich-P3415' запущен
+

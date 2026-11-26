@@ -1,0 +1,16 @@
+работает
+
+Диск успешно подключён
+
+ Тип    Устройство   Назначение   Источник
+--------------------------------------------------------------------------
+ file   disk         vda          /mnt/storage/fio-r3415.qcow2
+ file   disk         vdb          /mnt/storage/fio-extra-10MiB.qcow2
+ file   disk         vdc          /mnt/storage/lab2-hotplug-512MiB.qcow2
+
+ Тип    Устройство   Назначение   Источник
+--------------------------------------------------------------------------
+ file   disk         vda          /mnt/storage/fio-r3415.qcow2
+ file   disk         vdb          /mnt/storage/fio-extra-10MiB.qcow2
+ file   disk         vdc          /mnt/storage/lab2-hotplug-512MiB.qcow2
+

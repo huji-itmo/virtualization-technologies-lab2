@@ -1,0 +1,12 @@
+
+[10:37:06:161] [12759:000031da] [INFO][com.freerdp.client.x11] - [xf_pre_connect]: Authentication only. Don't connect to X.
+[10:37:10:466] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:20:494] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:20:494] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:31:402] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [krb_log_context_encryption]: fn (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:31:537] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [krb5glue_get_init_creds]: krb5_init_creds_get (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:31:538] [12759:000031da] [ERROR][com.winpr.sspi.Kerberos] - [kerberos_AcquireCredentialsHandleA]: krb5glue_get_init_creds (Cannot find KDC for realm "LAB2-WIN10" [-1765328230])
+[10:37:31:853] [12759:000031da] [ERROR][com.freerdp.core] - [freerdp_connect_begin]: Authentication only, exit status 1
+[10:37:31:856] [12759:000031d7] [ERROR][com.freerdp.core] - [freerdp_abort_connect_context]: ERRCONNECT_CONNECT_CANCELLED [0x0002000B]
+
+EXIT=0

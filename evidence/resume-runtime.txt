@@ -1,0 +1,16 @@
+2026-11-12T14:20:36+00:00
+ ID   Имя                                      Состояние
+----------------------------------------------------------
+ -    GrigorevDavidVladimirovich-P3415         выключен
+ -    GrigorevDavidVladimirovich-P3415-clone   выключен
+
+ ID   Имя            Состояние
+--------------------------------
+ -    cachyos-niri   выключен
+ -    fedora-unkno   выключен
+
+  41169 sudo qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 4096 -drive file=/mnt/storage/VM/Fedora-36.img,format=qcow2 -boot c -vga virtio -display gtk -nic user,model=virtio-net-pci
+  41170 qemu-system-x86_64 -enable-kvm -cpu host -smp 4 -m 4096 -drive file=/mnt/storage/VM/Fedora-36.img,format=qcow2 -boot c -vga virtio -display gtk -nic user,model=virtio-net-pci
+Файл.система   Размер Использовано  Дост Использовано% Cмонтировано в
+/dev/sdb1         30G          19G  9,8G           66% /mnt/storage
+/dev/sda2         30G          17G   12G           60% /

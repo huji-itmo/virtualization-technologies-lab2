@@ -1,0 +1,9 @@
+fedora-lab2
+BOOT_IMAGE=(hd0,gpt2)/vmlinuz-6.19.10-300.fc44.x86_64 root=UUID=619b9797-971c-4706-86e6-d98509c0fe7f ro rootflags=subvol=root console=tty0 console=ttyS0,115200n8 no-kvmapf
+TARGET SOURCE           FSTYPE OPTIONS
+/      /dev/vda3[/root] btrfs  rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/root
+kvm
+Enforcing
+               total        used        free      shared  buff/cache   available
+Mem:           3.8Gi       2.9Gi       196Mi       225Mi       1.1Gi       921Mi
+Swap:          3.8Gi       128Ki       3.8Gi

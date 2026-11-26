@@ -1,0 +1,5 @@
+fedora-lab2
+uid=1000(vboxuser) gid=1000(vboxuser) groups=1000(vboxuser),10(wheel) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+kvm
+active
+active

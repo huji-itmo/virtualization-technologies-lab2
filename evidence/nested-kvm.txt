@@ -1,0 +1,26 @@
+BOOT_IMAGE=/boot/vmlinuz-7.0.0-38-generic root=UUID=97a2ab5f-2246-4d20-805e-b61f707c48bc ro no-kvmapf crashkernel=2G-4G:320M,4G-32G:512M,32G-64G:1024M,64G-128G:2048M,128G-:4096M
+INFO: /dev/kvm exists
+KVM acceleration can be used
+               всего        занят        своб      общая  буф/врем.   доступно
+Память:        7,2Gi       5,7Gi       135Mi        62Mi       1,7Gi       1,5Gi
+Подкачка:      2,0Gi       590Mi       1,4Gi
+{"return":{"enabled":true,"present":true},"id":"libvirt-48"}
+
+ID:             1
+Имя:         fedora-unkno
+UUID:           e8f7709f-cb80-4055-95f8-71153ee139b2
+Тип ОС:    hvm
+Состояние: работает
+CPU:            8
+Время CPU: 388,1s
+Макс.память: 4194304 KiB
+Занято памяти: 4194304 KiB
+Постоянство: yes
+Автозапуск: выкл.
+Autostart Once: выкл.
+Управляемое сохранение: no
+Модель безопасности: none
+DOI безопасности: 0
+Сообщения: tainted: custom monitor control commands issued
+                tainted: custom guest agent control commands issued
+

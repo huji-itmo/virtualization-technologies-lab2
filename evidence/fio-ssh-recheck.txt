@@ -1,0 +1,9 @@
+fedora-lab2
+Fedora release 44 (Forty Four)
+uid=1000(vboxuser) gid=1000(vboxuser) groups=1000(vboxuser),10(wheel) context=unconfined_u:unconfined_r:unconfined_t:s0-s0:c0.c1023
+kvm
+TARGET SOURCE           FSTYPE OPTIONS
+/      /dev/vda3[/root] btrfs  rw,relatime,seclabel,compress=zstd:1,discard=async,space_cache=v2,subvolid=256,subvol=/root
+active
+active
+package yandex-browser-stable is not installed

@@ -1,0 +1,10 @@
+5de6908f-c3a6-4af5-bcef-3f64e362eeea
+ 00:30:01 up 0 min,  1 user,  load average: 2.20, 0.59, 0.20
+NAME    SIZE TYPE FSTYPE MOUNTPOINTS SERIAL
+zram0   3.8G disk swap   [SWAP]      
+vda      20G disk                    
+├─vda1    1M part                    
+├─vda2    2G part ext4   /boot       
+└─vda3   18G part btrfs  /home       
+                         /           
+vdb      10M disk                    

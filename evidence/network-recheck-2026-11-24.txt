@@ -1,0 +1,50 @@
+<network>
+  <name>default</name>
+  <uuid>1f38be4e-d85d-4c81-9692-c4f26d8824cb</uuid>
+  <forward mode='nat'>
+    <nat>
+      <port start='1024' end='65535'/>
+    </nat>
+  </forward>
+  <bridge name='virbr0' stp='on' delay='0'/>
+  <mac address='52:54:00:cf:6b:fd'/>
+  <ip address='192.168.122.1' netmask='255.255.255.0'>
+    <dhcp>
+      <range start='192.168.122.2' end='192.168.122.254'/>
+    </dhcp>
+  </ip>
+</network>
+
+lo               UNKNOWN        127.0.0.1/8 ::1/128 
+enp1s0           UP             10.0.2.15/24 fec0::a314:352d:97c4:7056/64 fec0::89:f9ba:b1e3:5bed/64 fe80::5378:fc97:3660:a0fb/64 
+virbr0           DOWN           192.168.122.1/24 
+ Интерфейс   Тип      Источник   Модель   MAC
+-------------------------------------------------------------
+ -           bridge   virbr0     virtio   52:54:00:22:1c:47
+
+wlan0:wifi:connected
+lo:loopback:connected (externally)
+br-0ddbb469e6c8:bridge:connected (externally)
+br-0f14d44c9142:bridge:connected (externally)
+br-18fa7f16568c:bridge:connected (externally)
+br-64e0915d569b:bridge:connected (externally)
+br-78ac6cd41c0d:bridge:connected (externally)
+br-79ddd52c3a2c:bridge:connected (externally)
+br-88d4e4b65a7c:bridge:connected (externally)
+br-daba697807d0:bridge:connected (externally)
+docker0:bridge:connected (externally)
+virbr0:bridge:connected (externally)
+virbr1:bridge:connected (externally)
+p2p-dev-wlan0:wifi-p2p:disconnected
+Interface wlan0
+	ifindex 2
+	wdev 0x1
+	addr 4c:d5:77:1d:42:85
+	ssid huevokukuevo_5G
+	type managed
+	wiphy 0
+	channel 44 (5220 MHz), width: 80 MHz, center1: 5210 MHz
+	txpower 11.00 dBm
+	multicast TXQ:
+		qsz-byt	qsz-pkt	flows	drops	marks	overlmt	hashcol	tx-bytes	tx-packets
+		0	0	0	0	0	0	0	0		0

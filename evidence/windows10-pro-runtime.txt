@@ -1,0 +1,7 @@
+{
+    "Product":  "Windows 10 Pro",
+    "RDPDenied":  0,
+    "Agent":  "Running",
+    "RDPService":  "Running",
+    "RDPListening":  true
+}
